@@ -1,0 +1,255 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-aurora: var(--aurora);
+  --color-solar: var(--solar);
+  --color-plasma: var(--plasma);
+  --color-glass: var(--glass);
+  --color-glass-border: var(--glass-border);
+  --font-display: "Orbitron", "Space Grotesk", system-ui, sans-serif;
+  --font-sans: "Space Grotesk", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root {
+  --radius: 0.9rem;
+
+  /* Deep-space palette (all oklch) */
+  --background: oklch(0.09 0.03 265);
+  --foreground: oklch(0.97 0.01 240);
+  --card: oklch(0.16 0.035 262 / 55%);
+  --card-foreground: oklch(0.97 0.01 240);
+  --popover: oklch(0.13 0.035 262 / 88%);
+  --popover-foreground: oklch(0.97 0.01 240);
+  --primary: oklch(0.78 0.15 215);
+  --primary-foreground: oklch(0.13 0.04 260);
+  --secondary: oklch(0.26 0.05 262);
+  --secondary-foreground: oklch(0.96 0.01 240);
+  --muted: oklch(0.22 0.04 262);
+  --muted-foreground: oklch(0.72 0.03 245);
+  --accent: oklch(0.82 0.16 195);
+  --accent-foreground: oklch(0.13 0.04 260);
+  --destructive: oklch(0.63 0.22 25);
+  --destructive-foreground: oklch(0.98 0.01 240);
+  --border: oklch(0.72 0.08 220 / 22%);
+  --input: oklch(0.72 0.08 220 / 18%);
+  --ring: oklch(0.8 0.15 205);
+
+  /* Signature accents */
+  --aurora: oklch(0.86 0.17 165);
+  --solar: oklch(0.84 0.16 78);
+  --plasma: oklch(0.72 0.19 300);
+  --glass: oklch(0.18 0.04 262 / 42%);
+  --glass-border: oklch(0.85 0.08 220 / 20%);
+
+  /* Gradients + shadows */
+  --gradient-hud: linear-gradient(
+    145deg,
+    oklch(0.24 0.05 262 / 62%),
+    oklch(0.12 0.04 265 / 45%)
+  );
+  --gradient-aurora: linear-gradient(
+    100deg,
+    var(--aurora),
+    var(--primary) 45%,
+    var(--plasma)
+  );
+  --gradient-solar: linear-gradient(120deg, var(--solar), oklch(0.68 0.2 32));
+  --shadow-glass: 0 24px 70px -28px oklch(0.05 0.02 260 / 85%);
+  --shadow-glow: 0 0 32px -6px oklch(0.8 0.15 205 / 55%);
+  --ease-cinematic: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html,
+  body {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: 0.02em;
+  }
+
+  ::selection {
+    background: oklch(0.8 0.15 205 / 35%);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+}
+
+/* ------------------------------------------------------------ utilities */
+
+@utility glass {
+  background: var(--gradient-hud);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-glass);
+}
+
+@utility text-gradient {
+  background: var(--gradient-aurora);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+@utility hud-label {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-muted-foreground);
+}
+
+@utility scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: oklch(0.7 0.1 210 / 35%) transparent;
+}
+
+/* ------------------------------------------------------------ animations */
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes sheen {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 oklch(0.8 0.15 205 / 45%);
+  }
+  100% {
+    box-shadow: 0 0 0 22px oklch(0.8 0.15 205 / 0%);
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes star-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 7s var(--ease-cinematic) infinite;
+}
+.animate-rise-in {
+  animation: rise-in 0.7s var(--ease-cinematic) both;
+}
+.animate-pulse-ring {
+  animation: pulse-ring 2.4s ease-out infinite;
+}
+.animate-sheen {
+  background-size: 200% 200%;
+  animation: sheen 7s linear infinite;
+}
+.animate-star-fade {
+  animation: star-fade 2.4s ease-out both;
+}
+
+/* Cinematic vignette + scanline film grain over the WebGL canvas */
+.cinema-vignette::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at center, transparent 52%, oklch(0.05 0.02 260 / 72%) 100%),
+    repeating-linear-gradient(
+      0deg,
+      oklch(1 0 0 / 1.6%) 0px,
+      transparent 1px,
+      transparent 3px
+    );
+}
+
